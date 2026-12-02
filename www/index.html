@@ -3,52 +3,215 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080d19">
   <title>EXAM AI</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>EXAM <span>AI</span></h1>
-    <p>O teu professor inteligente</p>
-  </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Bem-vindo ao EXAM AI</h2>
-      <p>Aprende, pratica e prepara-te para os exames.</p>
-    </section>
+<div class="app-shell">
 
-    <section class="subjects">
-      <button onclick="selectSubject('Matemática')">
-        📐 Matemática
-      </button>
-      <button onclick="selectSubject('Física')">
-        ⚛️ Física
-      </button>
-    </section>
+  <!-- PÁGINA 1: ABERTURA -->
+  <section id="welcome-page" class="screen welcome-screen">
+    <div class="welcome-center">
+      <div class="logo-mark">E<span>AI</span></div>
+      <h1>EXAM <span>AI</span></h1>
+      <p class="tagline">YOUR SMART STUDY SPACE</p>
+    </div>
 
-    <section class="workspace">
-      <h2 id="subject">Escolhe uma disciplina</h2>
-      <textarea id="question" placeholder="Escreve a tua dúvida ou pergunta..."></textarea>
-      <button class="ask" onclick="askAI()">Perguntar ao Professor IA</button>
-      <div id="response">A resposta aparecerá aqui.</div>
-    </section>
-  </main>
+    <div class="opening-footer">
+      <div class="signature-name">SALVADOR ADRIANO CHICUAMBA</div>
+      <div class="signature-brand">PROD BY 7GLORIAS</div>
+      <div class="copyright">EXAM AI © 2026</div>
+    </div>
 
- <footer class="signature">
-  <div class="signature-name">
-    SALVADOR ADRIANO CHICUAMBA
-  </div>
+    <button class="enter-button" onclick="openApp()">
+      ENTRAR NA APLICAÇÃO <span>→</span>
+    </button>
+  </section>
 
-  <div class="signature-brand">
-    PROD BY 7GLORIAS
-  </div>
+  <!-- PÁGINA 2: APLICAÇÃO -->
+  <section id="main-page" class="screen main-screen hidden">
 
-  <div class="signature-copy">
-    EXAM AI © 2026
-  </div>
-</footer>
-                                                                                  </html>
-                                                                                  
+    <header class="app-header">
+      <div class="mini-brand">
+        <div class="mini-logo">E</div>
+        <div>
+          <strong>EXAM AI</strong>
+          <small>SMART LEARNING</small>
+        </div>
+      </div>
+      <span class="online-indicator">● ONLINE</span>
+    </header>
+
+    <!-- BARRA DE NAVEGAÇÃO DESLIZANTE -->
+    <nav class="slide-nav" id="slide-nav">
+      <button class="nav-tab active" data-page="home">Início</button>
+      <button class="nav-tab" data-page="study">Treino</button>
+      <button class="nav-tab" data-page="professor">Professor IA</button>
+      <button class="nav-tab" data-page="exams">Exames PDF</button>
+      <button class="nav-tab" data-page="voice">Voz</button>
+      <button class="nav-tab" data-page="progress">Progresso</button>
+    </nav>
+
+    <main id="pages-container">
+
+      <!-- INÍCIO -->
+      <section class="content-page active" id="page-home">
+        <div class="hero-card">
+          <span class="eyebrow">O TEU FUTURO COMEÇA AQUI</span>
+          <h2>Bem-vindo ao<br>EXAM AI.</h2>
+          <p>Aprende melhor. Resolve com inteligência. Prepara-te para vencer.</p>
+          <button class="action-button" onclick="navigateTo('study')">
+            COMEÇAR A ESTUDAR →
+          </button>
+        </div>
+
+        <div class="section-title">
+          <span>AS TUAS DISCIPLINAS</span>
+          <small>02 DISPONÍVEIS</small>
+        </div>
+
+        <div class="subject-grid">
+          <button class="subject-card math" onclick="selectSubject('Matemática'); navigateTo('study')">
+            <span class="subject-symbol">∑</span>
+            <strong>Matemática</strong>
+            <small>Raciocínio e cálculo</small>
+          </button>
+
+          <button class="subject-card physics" onclick="selectSubject('Física'); navigateTo('study')">
+            <span class="subject-symbol">⚛</span>
+            <strong>Física</strong>
+            <small>Ciência e universo</small>
+          </button>
+        </div>
+
+        <div class="section-title"><span>FERRAMENTAS</span></div>
+
+        <div class="quick-tools">
+          <button onclick="navigateTo('professor')">✦ Professor IA <span>→</span></button>
+          <button onclick="navigateTo('exams')">▤ Exames e PDFs <span>→</span></button>
+          <button onclick="navigateTo('progress')">◷ Meu progresso <span>→</span></button>
+        </div>
+      </section>
+
+      <!-- TREINO -->
+      <section class="content-page" id="page-study">
+        <div class="page-heading">
+          <span class="eyebrow">APRENDIZAGEM</span>
+          <h2>Área de treino</h2>
+          <p>Escolhe uma disciplina para começar.</p>
+        </div>
+
+        <div class="subject-grid">
+          <button class="subject-card math" onclick="selectSubject('Matemática')">
+            ∑ <strong>Matemática</strong>
+          </button>
+          <button class="subject-card physics" onclick="selectSubject('Física')">
+            ⚛ <strong>Física</strong>
+          </button>
+        </div>
+
+        <div class="workspace-card">
+          <h3 id="study-subject">Escolhe uma disciplina</h3>
+          <p>Os exercícios e resoluções aparecerão nesta área.</p>
+        </div>
+      </section>
+
+      <!-- PROFESSOR IA -->
+      <section class="content-page" id="page-professor">
+        <div class="page-heading">
+          <span class="eyebrow">INTELIGÊNCIA ARTIFICIAL</span>
+          <h2>Professor IA</h2>
+          <p>O teu professor virtual está preparado para te ajudar.</p>
+        </div>
+
+        <div class="chat-box">
+          <div class="ai-message">
+            <span>✦ PROFESSOR IA</span>
+            <p>Olá! Sou o teu professor virtual. Qual é a tua dúvida de hoje?</p>
+          </div>
+
+          <label for="subject-select">DISCIPLINA</label>
+          <select id="subject-select">
+            <option>Matemática</option>
+            <option>Física</option>
+          </select>
+
+          <textarea id="question" placeholder="Escreve a tua pergunta aqui..."></textarea>
+
+          <button class="action-button" onclick="askAI()">ENVIAR PERGUNTA →</button>
+
+          <button class="voice-button" onclick="startVoiceInput()">
+            🎙 FALAR COM O PROFESSOR
+          </button>
+
+          <div id="response" class="response-box">
+            A resposta aparecerá aqui.
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMES -->
+      <section class="content-page" id="page-exams">
+        <div class="page-heading">
+          <span class="eyebrow">BIBLIOTECA DIGITAL</span>
+          <h2>Exames e brochuras</h2>
+          <p>Os teus materiais de preparação num único lugar.</p>
+        </div>
+
+        <div class="workspace-card">
+          <span class="large-icon">▤</span>
+          <h3>Importar documentos</h3>
+          <p>Seleciona um exame ou brochura em PDF.</p>
+          <input type="file" id="exam-file" accept=".pdf,image/*">
+          <p id="file-status">Nenhum documento selecionado.</p>
+        </div>
+      </section>
+
+      <!-- VOZ -->
+      <section class="content-page" id="page-voice">
+        <div class="page-heading">
+          <span class="eyebrow">INTERAÇÃO INTELIGENTE</span>
+          <h2>Assistente de voz</h2>
+          <p>Conversa com o EXAM AI usando a tua voz.</p>
+        </div>
+
+        <div class="voice-panel">
+          <div class="voice-orb">✦</div>
+          <h3>Estou a ouvir...</h3>
+          <p>O modo de conversação será ligado ao serviço de inteligência artificial.</p>
+          <button class="action-button" onclick="startVoiceInput()">🎙 INICIAR CONVERSA</button>
+          <button class="voice-button" onclick="stopVoice()">PARAR VOZ</button>
+          <div id="voice-status">Microfone desligado.</div>
+        </div>
+      </section>
+
+      <!-- PROGRESSO -->
+      <section class="content-page" id="page-progress">
+        <div class="page-heading">
+          <span class="eyebrow">DESEMPENHO</span>
+          <h2>Meu progresso</h2>
+          <p>Acompanha a tua evolução académica.</p>
+        </div>
+
+        <div class="workspace-card">
+          <span class="large-icon">◷</span>
+          <h3>A tua evolução</h3>
+          <p>As estatísticas de estudo serão apresentadas aqui.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      EXAM AI © 2026 · PROD BY 7GLORIAS
+    </footer>
+
+  </section>
+</div>
+
+</body>
+</html>
