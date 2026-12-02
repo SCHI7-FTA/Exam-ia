@@ -1,0 +1,123 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+header h1 {
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+header h1 span {
+  color: #38bdf8;
+}
+
+header p {
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+}
+
+.welcome, .workspace {
+  background: #172033;
+  border: 1px solid #263449;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.welcome h2 {
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.subjects button {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+}
+
+.subjects button:active {
+  background: #075985;
+}
+
+.workspace h2 {
+  margin-bottom: 15px;
+  color: #38bdf8;
+}
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #0b1120;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.ask {
+  width: 100%;
+  margin-top: 12px;
+  background: #0284c7;
+  color: white;
+}
+
+#response {
+  background: #0b1120;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 15px;
+  min-height: 60px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 25px;
+  font-size: 12px;
+  }
+  
