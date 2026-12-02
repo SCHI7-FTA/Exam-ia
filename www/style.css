@@ -121,3 +121,30 @@ footer {
   font-size: 12px;
   }
   
+.signature {
+  text-align: center;
+  padding: 35px 12px 25px;
+  margin-top: 35px;
+  border-top: 1px solid #263449;
+}
+
+.signature-name {
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.signature-brand {
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-top: 9px;
+}
+
+.signature-copy {
+  color: #64748b;
+  font-size: 11px;
+  margin-top: 12px;
+}
