@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>EXAM AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>EXAM <span>AI</span></h1>
+    <p>O teu professor inteligente</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Bem-vindo ao EXAM AI</h2>
+      <p>Aprende, pratica e prepara-te para os exames.</p>
+    </section>
+
+    <section class="subjects">
+      <button onclick="selectSubject('Matemática')">
+        📐 Matemática
+      </button>
+      <button onclick="selectSubject('Física')">
+        ⚛️ Física
+      </button>
+    </section>
+
+    <section class="workspace">
+      <h2 id="subject">Escolhe uma disciplina</h2>
+      <textarea id="question" placeholder="Escreve a tua dúvida ou pergunta..."></textarea>
+      <button class="ask" onclick="askAI()">Perguntar ao Professor IA</button>
+      <div id="response">A resposta aparecerá aqui.</div>
+    </section>
+  </main>
+
+  <footer>EXAM AI © 2026</footer>
+  <script src="app.js"></script>
+</body>
+                                                                                  </html>
+                                                                                  
