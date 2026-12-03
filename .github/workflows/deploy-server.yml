@@ -1,38 +1,35 @@
+
 name: Deploy Server para Cloudflare
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
     paths:
       - 'server/**'
+      - '.github/workflows/deploy-server.yml'
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
 
       - name: Instalar dependências
         working-directory: server
-        run: npm install --save-dev wrangler
+        run: npm install
 
-      - name: Adicionar secret GEMINI_API_KEY ao Worker
+      - name: Publicar Worker
         working-directory: server
-        run: |
-          echo "$GEMINI_API_KEY" | npx wrangler secret put GEMINI_API_KEY --name exam-ai-server
+        run: npx wrangler deploy --config wrangler.jsonc
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: 29188affa1863d8a0cb1d4742b6027c4
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
-      - name: Deploy Worker
-        working-directory: server
-        run: npx wrangler deploy --name exam-ai-server
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: 29188affa1863d8a0cb1d4742b6027c4
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
